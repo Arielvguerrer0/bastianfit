@@ -70,7 +70,7 @@ li {
 .titular {
   max-width: 11ch;
   font-size: clamp(3.25rem, 7vw, 6.25rem);
-  line-height: 0.95;
+  line-height: 1.2; /* deja aire para tildes en mayúscula (VERSIÓN) */
   letter-spacing: 0;
 }
 
@@ -394,7 +394,7 @@ a.icono:hover {
 @media (prefers-reduced-motion: no-preference) {
   .portada-foto img {
     transform-origin: 50% 30%;
-    animation: portada-zoom 3.2s var(--ease-masa) both;
+    animation: portada-zoom 9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
   }
 }
 
@@ -403,12 +403,12 @@ a.icono:hover {
     opacity: 0;
     transform: scale(1);
   }
-  25% {
+  15% {
     opacity: 1;
   }
   to {
     opacity: 1;
-    transform: scale(1.12);
+    transform: scale(1.25);
   }
 }
 
