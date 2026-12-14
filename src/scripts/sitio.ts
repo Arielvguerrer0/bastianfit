@@ -1,7 +1,7 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { cargarEncuadre, posicionSeccion } from './encuadre';
+import { posicionSeccion } from './encuadre';
 import { cargarGaleria } from './galeria';
 import { cargarOnline } from './online';
 import { cargarFocoPlanes } from './planes';
@@ -34,7 +34,6 @@ cargarTransicion();
 cargarGaleria();
 cargarFocoPlanes();
 cargarOnline();
-if (lenis) cargarEncuadre(lenis, (fn) => ScrollTrigger.addEventListener('refresh', fn));
 
 // Los enlaces del menú llevan a la sección ya encuadrada (centrada o bajo la cabecera).
 const altura = (hash: string) => {
