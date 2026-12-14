@@ -1,0 +1,39 @@
+---
+import PlanOnline from './PlanOnline.astro';
+import TarjetaPlan from './TarjetaPlan.astro';
+import { enlaceWhatsapp, sitio } from '../data/sitio';
+
+const { planesIntro: intro, planesAyuda: ayuda } = sitio;
+const urlAyuda = enlaceWhatsapp(ayuda.mensaje);
+const TagAyuda = urlAyuda ? 'a' : 'span';
+---
+
+<section id="planes" data-planes data-panel="borde" class="clara planes" aria-labelledby="planes-titulo">
+  <div class="contenedor">
+    <div data-reveal class="text-center">
+      <p class="etiqueta text-acero">{intro.etiqueta}</p>
+      <h2 id="planes-titulo" class="titulo subrayado mt-4">{intro.titulo}</h2>
+    </div>
+
+    <div data-reveal class="planes-prueba">
+      <p class="font-heading text-xl font-bold uppercase md:text-2xl">{intro.prueba}</p>
+      <p class="mt-1 text-white/85">{intro.pruebaTexto}</p>
+      <p class="mt-4 text-sm text-acero">{intro.lugar}</p>
+    </div>
+
+    <ul data-panel data-planes-grupo class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      {sitio.planes.map((plan) => <li data-reveal class="flex"><TarjetaPlan plan={plan} /></li>)}
+    </ul>
+
+    <PlanOnline />
+
+
+    <div data-reveal data-panel class="mt-20 text-center md:mt-28">
+      <h3 class="font-heading text-2xl font-bold uppercase md:text-3xl">{ayuda.titulo}</h3>
+      <p class="mx-auto mt-3 max-w-[42ch] text-white/75">{ayuda.texto}</p>
+      <TagAyuda {...(urlAyuda ? { href: urlAyuda, target: '_blank', rel: 'noopener' } : { title: 'WhatsApp: falta el número' })} class="boton mt-8">
+        {ayuda.boton}
+      </TagAyuda>
+    </div>
+  </div>
+</section>

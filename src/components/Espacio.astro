@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { Foto } from '../data/sitio';
+import { ruta } from '../data/sitio';
+
+type Props = { foto: Foto; prioridad?: boolean } & HTMLAttributes<'div'>;
+const { foto, prioridad = false, class: clase, ...resto } = Astro.props;
+---
+
+<div class:list={['espacio', clase]} {...resto}>
+  {
+    foto.imagen ? (
+      <img src={ruta(foto.imagen)} alt={foto.alt} loading={prioridad ? 'eager' : 'lazy'} style={`object-position: 50% ${foto.foco}`} />
+    ) : (
+      <span class="espacio-etiqueta">{foto.etiqueta}</span>
+    )
+  }
+</div>

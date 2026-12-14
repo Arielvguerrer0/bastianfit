@@ -1,0 +1,19 @@
+---
+import Contacto from './Contacto.astro';
+import Espacio from './Espacio.astro';
+import { enlaceWhatsapp, sitio } from '../data/sitio';
+---
+
+<section id="inicio" data-panel class="portada">
+  <Espacio foto={sitio.portada} prioridad class="portada-foto" />
+  <div class="contenedor relative flex flex-col items-center text-center md:items-start md:text-left">
+    <p class="pastilla hidden md:block">{sitio.nombre}</p>
+    <h1 class="titular">{sitio.titular}</h1>
+    <p class="mt-6 mb-10 max-w-[46ch] text-lg text-white/85 md:max-w-[38ch]">{sitio.lema}</p>
+    <div class="flex flex-wrap items-center justify-center gap-4 md:justify-start">
+      <a href="#planes" class="boton">Ver planes</a>
+      <a href={enlaceWhatsapp() || '#contacto'} target="_blank" rel="noopener" class="boton boton-linea">Contactar</a>
+    </div>
+    <div class="mt-10"><Contacto iconos /></div>
+  </div>
+</section>

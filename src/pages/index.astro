@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Biografia from '../components/Biografia.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Contacto from '../components/Contacto.astro';
+import Espacio from '../components/Espacio.astro';
+import Galeria from '../components/Galeria.astro';
+import Planes from '../components/Planes.astro';
+import Portada from '../components/Portada.astro';
+import Servicios from '../components/Servicios.astro';
+import { sitio } from '../data/sitio';
+---
+
+<Base title={sitio.nombre} description={`${sitio.nombre}: biografía, servicios y planes.`} noindex={sitio.borrador}>
+  <Cabecera />
+  <main id="contenido">
+    <Portada />
+    <Servicios />
+    <Planes />
+    <Biografia />
+
+    <Galeria />
+
+    <section id="contacto" data-panel class="oscura pantalla" aria-labelledby="contacto-titulo">
+      <div class="contenedor grid items-center gap-12 md:grid-cols-2 lg:gap-24">
+        <div data-reveal>
+          <h2 id="contacto-titulo" class="titulo">Hablemos de tu entrenamiento</h2>
+          <p class="mt-6 mb-10 max-w-[46ch] text-lg text-white/80">{sitio.contacto.texto}</p>
+          <Contacto />
+        </div>
+        <div data-reveal class="foto-fundida w-full"><Espacio foto={sitio.contacto.foto} class="size-full" /></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor flex flex-col items-center justify-between gap-6 py-12 md:flex-row">
+      <p class="marca">{sitio.nombre.toUpperCase()}</p>
+      <Contacto iconos />
+      <a href="#inicio" class="etiqueta">Volver arriba ↑</a>
+    </div>
+  </footer>
+</Base>

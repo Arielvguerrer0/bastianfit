@@ -1,0 +1,35 @@
+---
+import Espacio from './Espacio.astro';
+import { sitio } from '../data/sitio';
+
+const total = sitio.fotos.length;
+// Tres copias seguidas de las fotos: se parte en la del medio y, al llegar a un extremo,
+// la pista salta sin que se note a la foto equivalente de la copia central (carrusel infinito).
+const copias = [0, 1, 2];
+---
+
+<section id="fotos" data-panel class="clara pantalla overflow-hidden" aria-labelledby="fotos-titulo">
+  <div class="contenedor">
+    <h2 id="fotos-titulo" data-reveal class="titulo subrayado text-center">Fotos</h2>
+  </div>
+
+  <!-- Carrusel infinito: se desliza con el dedo, la rueda o el teclado. La foto del centro se agranda y toma color. -->
+  <div data-galeria data-reveal class="mt-6">
+    <ul data-galeria-pista class="galeria-pista" aria-label="Galería de fotos" tabindex="0">
+      {
+        copias.map((copia) =>
+          sitio.fotos.map((foto, i) => (
+            <li
+              data-galeria-foto
+              class:list={['galeria-foto', copia === 1 && i === 0 && 'is-activa']}
+              aria-label={copia === 1 ? `Foto ${i + 1} de ${total}` : undefined}
+              aria-hidden={copia === 1 ? undefined : 'true'}
+            >
+              <Espacio foto={foto} class="size-full" />
+            </li>
+          )),
+        )
+      }
+    </ul>
+  </div>
+</section>

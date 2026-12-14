@@ -1,0 +1,854 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/sora/index.css';
+@import '@fontsource/anton/index.css';
+
+/* Paleta BastianFit: toda negra, con blanco y grises como único acento. Blanco y negro de Tailwind apuntan a estos. */
+@theme {
+  --font-sans: 'Sora Variable', sans-serif; /* textos, botones y etiquetas */
+  --font-heading: 'Sora Variable', sans-serif;
+  --font-display: 'Anton', 'Impact', sans-serif; /* títulos grandes y precios */
+  --color-black: #0b0b0b; /* negro: el mismo de los fondos de las fotos */
+  --color-panel: #18181a; /* gris carbón: tarjetas */
+  --color-linea: #2c2c2f; /* líneas sobre negro */
+  --color-disco: #fcfcfc; /* acento blanco: botones, disco de 25 kg */
+  --color-acero: #878787; /* texto secundario */
+  --color-white: #fcfcfc; /* blanco: texto */
+  --color-tiza: #f2f2f2; /* gris muy claro */
+  --ease-masa: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  background: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  scroll-padding-top: 5rem;
+}
+
+body {
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-disco);
+  outline-offset: 3px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .contenedor {
+    padding-inline: 3rem;
+  }
+}
+
+/* Tipografía */
+.titular,
+.titulo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.titular {
+  max-width: 11ch;
+  font-size: clamp(3.25rem, 7vw, 6.25rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.titulo {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.subrayado::after {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin: 1.5rem auto 0;
+  background: var(--color-disco);
+}
+
+.etiqueta,
+.pastilla {
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pastilla {
+  margin-bottom: 2rem;
+  border: 1px solid rgb(252 252 252 / 0.3);
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+}
+
+.marca {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Botones redondos */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 2px solid var(--color-disco);
+  border-radius: 8px;
+  background: var(--color-disco);
+  padding: 0.875rem 2rem;
+  color: var(--color-black);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+  transition: transform 700ms var(--ease-masa), background-color 400ms, color 400ms, border-color 400ms;
+}
+
+.boton-chico {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+}
+
+.boton-linea {
+  border-color: rgb(252 252 252 / 0.5);
+  background: transparent;
+  color: var(--color-white);
+}
+
+a.boton:hover {
+  border-color: var(--color-white);
+  background: transparent;
+  color: var(--color-white);
+  transform: translateY(-2px);
+}
+
+a.boton-linea:hover {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+a.boton:active {
+  transform: scale(0.98);
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(252 252 252 / 0.35);
+  border-radius: 999px;
+  transition: background-color 400ms, color 400ms;
+}
+
+a.icono:hover {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+/* Cabecera */
+.cabecera {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: 5rem;
+  transition: background-color 400ms, color 400ms;
+}
+
+.cabecera::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--color-disco);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+/* Al bajar, la cabecera toma fondo negro para que el menú se lea sobre las fotos. */
+.cabecera.is-clara,
+.cabecera:has(.menu[open]) {
+  background: rgb(11 11 11 / 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.cabecera-enlace {
+  border-bottom: 2px solid transparent;
+  padding-block: 0.25rem;
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: border-color 400ms;
+}
+
+.cabecera-enlace:hover,
+.cabecera-enlace[aria-current='true'] {
+  border-color: var(--color-disco);
+}
+
+.menu summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.625rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary span {
+  height: 2px;
+  background: currentColor;
+}
+
+.menu-panel {
+  position: absolute;
+  inset: 5rem 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 0 24px 24px;
+  background: var(--color-black);
+  padding: 0.5rem 1.25rem 1.5rem;
+}
+
+.menu-panel a {
+  border-bottom: 1px solid var(--color-linea);
+  padding-block: 0.875rem;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.menu-panel a:last-child {
+  border: 0;
+}
+
+/* Fotos, o el espacio reservado mientras no llegan */
+.espacio {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-panel);
+  color: var(--color-white);
+}
+
+.espacio img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.espacio-etiqueta {
+  position: absolute;
+  inset: 1.25rem auto auto 1.25rem;
+  border: 1px dashed var(--color-acero);
+  border-radius: 999px;
+  padding: 0.25rem 1rem;
+  font-size: 0.875rem;
+}
+
+.redondo {
+  border-radius: 24px;
+}
+
+/* Galería en carrusel. La foto del centro (.is-activa) se agranda, toma color y hace un zoom lento. */
+.galeria-pista {
+  --ancho: min(72vw, 380px);
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 1.5rem calc((100% - var(--ancho)) / 2);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline-offset: -3px;
+}
+
+/* Durante el salto invisible del carrusel infinito. */
+.galeria-pista.sin-transicion .galeria-foto,
+.galeria-pista.sin-transicion .galeria-foto img {
+  transition: none;
+}
+
+.galeria-pista::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .galeria-pista {
+    --ancho: min(32vw, 420px);
+    gap: 1.5rem;
+  }
+}
+
+.galeria-foto {
+  flex: 0 0 var(--ancho);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 20px;
+  cursor: pointer;
+  filter: grayscale(1) brightness(0.55);
+  scroll-snap-align: center;
+  transform: scale(0.84);
+  transition: transform 700ms var(--ease-masa), filter 700ms var(--ease-masa);
+}
+
+.galeria-foto.is-activa {
+  cursor: default;
+  filter: none;
+  transform: scale(1);
+}
+
+.galeria-foto img {
+  transition: transform 4s var(--ease-masa);
+}
+
+.galeria-foto.is-activa img {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria-foto.is-activa img {
+    transform: none;
+  }
+}
+
+/* Secciones */
+.portada {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  /* En celular el texto empieza bajo la cara: la foto mide 70svh y el texto la pisa solo en su parte oscura. */
+  padding-block: calc(70svh - 7rem) 3.5rem;
+}
+
+/* Celular: la foto arriba y el texto debajo. */
+.portada-foto {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 70svh;
+}
+
+.portada-foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(11 11 11 / 0.3), transparent 20%, transparent 55%, var(--color-black));
+}
+
+/* Computador: la foto ocupa la mitad derecha y el texto va a la izquierda. */
+@media (min-width: 768px) {
+  .portada {
+    padding-block: 8rem 4rem;
+  }
+
+  .portada-foto {
+    inset: 0 0 0 auto;
+    width: 55%;
+    height: auto;
+  }
+
+  .portada-foto::after {
+    background:
+      linear-gradient(to right, var(--color-black), transparent 45%),
+      linear-gradient(to bottom, rgb(11 11 11 / 0.3), transparent 20%, transparent 75%, var(--color-black));
+  }
+}
+
+/* Al abrir la página, la foto aparece desde negro y se acerca lentamente hacia la cara. */
+@media (prefers-reduced-motion: no-preference) {
+  .portada-foto img {
+    transform-origin: 50% 30%;
+    animation: portada-zoom 3.2s var(--ease-masa) both;
+  }
+}
+
+@keyframes portada-zoom {
+  from {
+    opacity: 0;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.portada-foto .espacio-etiqueta {
+  inset: 5.5rem auto auto 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+}
+
+.clara,
+.oscura {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+
+.clara {
+  border-top: 1px solid var(--color-linea);
+}
+
+.pie {
+  border-top: 1px solid var(--color-linea);
+}
+
+/* Planes */
+.planes-prueba {
+  max-width: 44rem;
+  margin: 3rem auto 0;
+  border-radius: 24px;
+  background: var(--color-panel);
+  padding: 1.75rem;
+  color: var(--color-white);
+  text-align: center;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 24px;
+  background: var(--color-panel);
+  color: var(--color-white);
+}
+
+.plan-recomendado {
+  border-color: var(--color-disco);
+}
+
+/* Foco en los planes (scripts/planes.ts): la tarjeta activa sube, su foto toma color con un zoom lento
+   y una línea blanca se dibuja en su borde superior; las demás del grupo se atenúan. */
+.js .plan {
+  position: relative;
+  transition: opacity 600ms var(--ease-masa), transform 600ms var(--ease-masa);
+}
+
+.js .plan::before {
+  content: '';
+  position: absolute;
+  inset: 0 1.5rem auto;
+  z-index: 1;
+  height: 2px;
+  background: var(--color-white);
+  transform: scaleX(0);
+  transition: transform 700ms var(--ease-masa);
+}
+
+.js .plan .plan-foto img {
+  filter: grayscale(1) brightness(0.7);
+  transition: filter 800ms var(--ease-masa), transform 4s var(--ease-masa);
+}
+
+.js .con-foco .plan:not(.is-activa) {
+  opacity: 0.45;
+}
+
+.js .plan.is-activa {
+  transform: translateY(-6px);
+}
+
+.js .plan.is-activa::before {
+  transform: scaleX(1);
+}
+
+.js .plan.is-activa .plan-foto img {
+  filter: none;
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .plan.is-activa,
+  .js .plan.is-activa .plan-foto img {
+    transform: none;
+  }
+}
+
+.plan-foto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden; /* sin esto, una foto vertical estira la tarjeta */
+}
+
+/* Fundido largo y suave: los últimos píxeles quedan totalmente transparentes para que la foto
+   no termine en una línea visible sobre el texto. */
+.plan-foto .espacio {
+  mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    transparent 8%,
+    rgb(0 0 0 / 0.15) 20%,
+    rgb(0 0 0 / 0.5) 36%,
+    rgb(0 0 0 / 0.85) 52%,
+    black 68%
+  );
+}
+
+/* La foto mide fracciones de píxel (aspect-ratio) y su capa (zoom/filtro animados) se redondea aparte:
+   eso dejaba una fila de 1 px de la foto asomándose bajo el fundido, que aparecía y desaparecía con el
+   movimiento. El texto sube 2 px con fondo sólido y tapa esa fila. */
+.plan-texto {
+  position: relative;
+  margin-top: -2px;
+  background: var(--color-panel);
+}
+
+.plan-sello {
+  align-self: flex-start;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  background: var(--color-disco);
+  padding: 0.375rem 1rem;
+  color: var(--color-black);
+  font-family: var(--font-heading);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.plan-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 2px 1.75rem 1.75rem;
+}
+
+.plan-linea {
+  position: relative;
+  border-top: 1px solid var(--color-linea);
+  padding: 0.5rem 0 0.5rem 1.5rem;
+}
+
+.plan-linea::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-disco);
+  font-weight: 700;
+}
+
+.plan-precio {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.plan-precio span {
+  color: var(--color-acero);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Plan online: foto al lado del texto. */
+@media (min-width: 1024px) {
+  .plan-ancho {
+    flex-direction: row;
+  }
+
+  .plan-ancho .plan-foto {
+    flex: 0 0 42%;
+    aspect-ratio: auto;
+  }
+
+  .plan-ancho .plan-foto .espacio {
+    mask-image: linear-gradient(
+      to left,
+      transparent 0%,
+      transparent 8%,
+      rgb(0 0 0 / 0.15) 20%,
+      rgb(0 0 0 / 0.5) 36%,
+      rgb(0 0 0 / 0.85) 52%,
+      black 68%
+    );
+  }
+
+  .plan-ancho .plan-texto {
+    padding: 2.5rem;
+  }
+}
+
+/* Servicios */
+.servicios {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+/* Fotos que se funden con el negro de la página, sin bordes (servicios y biografía). */
+.foto-fundida {
+  aspect-ratio: 4 / 5;
+  max-height: min(80svh, calc(100svh - 12rem));
+  margin-inline: auto;
+  /* Se desvanece por los cuatro lados: el negro de la foto es apenas más oscuro que el de la página. */
+  mask-image:
+    linear-gradient(to right, transparent, black 18%, black 82%, transparent),
+    linear-gradient(to bottom, transparent, black 15%, black 65%, transparent);
+  mask-composite: intersect;
+}
+
+.servicio {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0 1rem;
+  border-top: 1px solid var(--color-linea);
+  padding-block: clamp(1rem, 2.2svh, 1.75rem);
+}
+
+.servicio:last-child {
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.servicio-numero {
+  grid-row: span 2;
+  color: var(--color-acero);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* Apariciones */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(2.5rem);
+  transition: opacity 900ms var(--ease-masa), transform 900ms var(--ease-masa);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Plan online (PlanOnline.astro): sin tarjeta. "ONLINE" gigante en contorno que se rellena de blanco
+   con el scroll, foto fundida y una ruta numerada cuya línea se dibuja a medida que bajas. */
+.online {
+  margin-top: clamp(5rem, 10vw, 8rem);
+}
+
+.online-gigante {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 19vw, 15rem);
+  font-weight: 400;
+  line-height: 0.85;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.online-gigante span {
+  display: block;
+  color: var(--color-white);
+}
+
+.js .online-gigante span {
+  --relleno: 0%;
+  background: linear-gradient(90deg, var(--color-white) var(--relleno), transparent var(--relleno)) no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(252 252 252 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .online-gigante span {
+    --relleno: 100%;
+  }
+}
+
+.online-cuerpo {
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .online-cuerpo {
+    grid-template-columns: 5fr 6fr;
+    gap: 4rem;
+    margin-top: 3.5rem;
+  }
+}
+
+/* Fundido más suave que el de .foto-fundida: caídas largas y graduales en cada borde. */
+.online-foto {
+  position: relative;
+  max-height: 70svh;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      rgb(0 0 0 / 0.08) 6%,
+      rgb(0 0 0 / 0.3) 14%,
+      rgb(0 0 0 / 0.65) 23%,
+      rgb(0 0 0 / 0.9) 31%,
+      black 38%,
+      black 62%,
+      rgb(0 0 0 / 0.9) 69%,
+      rgb(0 0 0 / 0.65) 77%,
+      rgb(0 0 0 / 0.3) 86%,
+      rgb(0 0 0 / 0.08) 94%,
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgb(0 0 0 / 0.1) 5%,
+      rgb(0 0 0 / 0.4) 12%,
+      rgb(0 0 0 / 0.8) 20%,
+      black 28%,
+      black 58%,
+      rgb(0 0 0 / 0.8) 70%,
+      rgb(0 0 0 / 0.4) 82%,
+      rgb(0 0 0 / 0.1) 93%,
+      transparent
+    );
+  mask-composite: intersect;
+}
+/* Oscurece apenas los bordes para que la pared clara no quede como un halo gris sobre el negro. */
+.online-foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgb(11 11 11 / 0.5), transparent 25%, transparent 75%, rgb(11 11 11 / 0.5)),
+    linear-gradient(to bottom, rgb(11 11 11 / 0.35), transparent 20%, transparent 65%, rgb(11 11 11 / 0.5));
+  pointer-events: none;
+}
+.online-ruta {
+  position: relative;
+  margin-top: 2rem;
+}
+
+/* La línea vertical de la ruta. */
+.online-ruta::before {
+  content: '';
+  position: absolute;
+  inset: 0.6rem auto 0.6rem 1.05rem;
+  width: 1px;
+  background: var(--color-linea);
+}
+
+.online-ruta::after {
+  content: '';
+  position: absolute;
+  inset: 0.6rem auto 0.6rem 1.05rem;
+  width: 1px;
+  background: var(--color-white);
+  transform: scaleY(var(--avance, 1));
+  transform-origin: top;
+}
+
+.js .online-ruta {
+  --avance: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .online-ruta {
+    --avance: 1;
+  }
+}
+
+.online-paso {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 0.6rem;
+  color: rgb(252 252 252 / 0.8);
+}
+
+.online-numero {
+  position: relative;
+  z-index: 1;
+  background: var(--color-black);
+  padding-block: 0.2rem;
+  color: var(--color-acero);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1;
+  text-align: center;
+  transition: color 400ms var(--ease-masa);
+}
+
+.online-paso.is-hecho .online-numero {
+  color: var(--color-white);
+}
+
+.online-cierre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--color-linea);
+  padding-top: 2rem;
+}
+/* Secciones de una pantalla (servicios, biografía, fotos, contacto): ocupan al menos el alto de la
+   pantalla y su contenido queda centrado en el espacio visible bajo la cabecera fija. */
+.pantalla {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: calc(5rem + clamp(0.75rem, 2vw, 2rem)) clamp(0.75rem, 2vw, 2rem);
+}
+/* Planes parte en el borde de la pantalla: su relleno superior deja aire bajo la cabecera fija. */
+.planes {
+  padding-top: calc(5rem + clamp(1.5rem, 4vw, 3rem));
+}

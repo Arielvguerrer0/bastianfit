@@ -1,0 +1,47 @@
+---
+// Plan online sin tarjeta: una palabra gigante "ONLINE" que se rellena al hacer scroll,
+// la foto fundida con el fondo y lo que incluye como una ruta que se dibuja paso a paso.
+import { enlaceWhatsapp, sitio } from '../data/sitio';
+import Espacio from './Espacio.astro';
+
+const { pregunta, plan } = sitio.planOnline;
+const url = enlaceWhatsapp(`Hola, quiero el ${plan.titulo}.`);
+const Tag = url ? 'a' : 'span';
+---
+
+<div data-online data-panel class="online">
+  <p data-reveal class="etiqueta text-center text-acero">{pregunta}</p>
+  <h3 id="online-titulo" class="online-gigante" aria-label={plan.titulo}>
+    <span data-online-palabra aria-hidden="true">Online</span>
+  </h3>
+
+  <div class="online-cuerpo">
+    <div data-online-foto class="foto-fundida online-foto w-full">
+      <Espacio foto={plan.foto} class="size-full" />
+    </div>
+
+    <div>
+      <p data-reveal class="max-w-[40ch] text-lg text-white/85">{plan.texto}</p>
+
+      <ol data-online-ruta class="online-ruta">
+        {
+          plan.incluye.map((paso, i) => (
+            <li data-online-paso class="online-paso">
+              <span aria-hidden="true" class="online-numero">{String(i + 1).padStart(2, '0')}</span>
+              <span>{paso}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div data-reveal class="online-cierre">
+        <p class="plan-precio">
+          {plan.precio} <span>/ mes</span>
+        </p>
+        <Tag {...(url ? { href: url, target: '_blank', rel: 'noopener' } : { title: 'WhatsApp: falta el número' })} class="boton">
+          {plan.boton}
+        </Tag>
+      </div>
+    </div>
+  </div>
+</div>

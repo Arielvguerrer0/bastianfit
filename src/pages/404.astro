@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { ruta, sitio } from '../data/sitio';
+---
+
+<Base title={`Página no encontrada · ${sitio.nombre}`} description="Esta página no existe." noindex>
+  <main id="contenido" class="oscura flex min-h-svh flex-col items-start justify-center px-4 md:px-12">
+    <p class="text-sm font-bold text-acero">Error 404</p>
+    <h1 class="titulo mt-4">Esta página no existe</h1>
+    <a href={ruta('')} class="boton mt-8">Volver al inicio</a>
+  </main>
+</Base>

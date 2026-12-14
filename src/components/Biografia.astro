@@ -1,0 +1,20 @@
+---
+import Espacio from './Espacio.astro';
+import { sitio } from '../data/sitio';
+---
+
+<section id="biografia" data-panel class="clara pantalla" aria-labelledby="biografia-titulo">
+  <div class="contenedor">
+    <h2 id="biografia-titulo" data-reveal class="titulo subrayado text-center">Biografía</h2>
+    <div class="mt-5 grid items-center gap-10 md:grid-cols-2 lg:gap-24">
+      <div data-reveal class="foto-fundida w-full"><Espacio foto={sitio.bio.foto} class="size-full" /></div>
+      <div data-reveal>
+        <p class="text-xl lg:text-2xl">{sitio.bio.entrada}</p>
+        <div class="mt-8 flex flex-col gap-5 text-base opacity-75 lg:text-lg">
+          {sitio.bio.parrafos.map((parrafo) => <p>{parrafo}</p>)}
+        </div>
+        <a href="#planes" class="boton mt-10">Ver planes</a>
+      </div>
+    </div>
+  </div>
+</section>

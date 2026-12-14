@@ -1,0 +1,38 @@
+---
+import type { Plan } from '../data/sitio';
+import { enlaceWhatsapp } from '../data/sitio';
+import Espacio from './Espacio.astro';
+
+// Con `ancha`, la foto va al lado del texto en pantallas grandes (plan online).
+type Props = { plan: Plan; ancha?: boolean };
+const { plan, ancha = false } = Astro.props;
+const url = enlaceWhatsapp(`Hola, quiero el ${plan.titulo}.`);
+const Tag = url ? 'a' : 'span';
+---
+
+<article data-plan data-recomendado={plan.recomendado ? '' : undefined} class:list={['plan', plan.recomendado && 'plan-recomendado', ancha && 'plan-ancho']}>
+  <div class="plan-foto">
+    <Espacio foto={plan.foto} class="size-full" />
+  </div>
+  <div class="plan-texto">
+    {plan.recomendado && <p class="plan-sello">★ Recomendado para empezar</p>}
+    <h3 class="text-2xl font-semibold uppercase">{plan.titulo}</h3>
+    {plan.frecuencia && <p class="etiqueta mt-2 text-acero">{plan.frecuencia}</p>}
+    <p class="mt-4 text-white/85">{plan.texto}</p>
+    <ul class="mt-6 mb-8 text-sm text-white/80">
+      {plan.incluye.map((linea) => <li class="plan-linea">{linea}</li>)}
+    </ul>
+    <div class="mt-auto">
+      <p class="plan-precio">
+        {plan.precio} <span>/ mes</span>
+      </p>
+      {plan.nota && <p class="mt-2 text-sm text-acero">{plan.nota}</p>}
+      <Tag
+        {...(url ? { href: url, target: '_blank', rel: 'noopener' } : { title: 'WhatsApp: falta el número' })}
+        class:list={['boton mt-6 w-full', !plan.recomendado && 'boton-linea']}
+      >
+        {plan.boton}
+      </Tag>
+    </div>
+  </div>
+</article>

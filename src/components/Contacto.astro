@@ -1,0 +1,29 @@
+---
+import whatsappIcon from '@phosphor-icons/core/assets/regular/whatsapp-logo.svg?raw';
+import instagramIcon from '@phosphor-icons/core/assets/regular/instagram-logo.svg?raw';
+import { enlaceInstagram, enlaceWhatsapp } from '../data/sitio';
+
+// Con `iconos` se ven solo los logos; sin él, botones con texto.
+const { iconos = false } = Astro.props;
+const canales = [
+  { titulo: 'WhatsApp', url: enlaceWhatsapp(), icono: whatsappIcon },
+  { titulo: 'Instagram', url: enlaceInstagram, icono: instagramIcon },
+];
+---
+
+<ul class:list={['flex flex-wrap items-center', iconos ? 'gap-2' : 'gap-4']}>
+  {
+    canales.map((canal) => {
+      const Tag = canal.url ? 'a' : 'span';
+      const props = canal.url ? { href: canal.url, rel: 'noopener', target: '_blank' } : { title: `${canal.titulo}: falta el dato` };
+      return (
+        <li>
+          <Tag {...props} class:list={iconos ? ['icono'] : ['boton', canal.titulo === 'Instagram' && 'boton-linea']}>
+            <span aria-hidden="true" class="block size-5 [&_svg]:size-full [&_svg]:fill-current" set:html={canal.icono} />
+            <span class:list={[iconos && 'sr-only']}>{canal.titulo}</span>
+          </Tag>
+        </li>
+      );
+    })
+  }
+</ul>

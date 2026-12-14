@@ -1,0 +1,21 @@
+---
+import { enlaceWhatsapp, secciones, sitio } from '../data/sitio';
+
+const menu = secciones.slice(1);
+---
+
+<header data-cabecera class="cabecera">
+  <nav aria-label="Principal" class="contenedor flex h-full items-center justify-between gap-6">
+    <a href="#inicio" class="marca">{sitio.nombre.toUpperCase()}</a>
+    <div class="hidden items-center gap-8 lg:flex">
+      {menu.slice(0, -1).map((s) => <a href={`#${s.id}`} data-marca class="cabecera-enlace">{s.etiqueta}</a>)}
+      <a href={enlaceWhatsapp() || '#contacto'} target="_blank" rel="noopener" class="boton boton-chico">Contactar</a>
+    </div>
+    <details data-menu class="menu lg:hidden">
+      <summary aria-label="Menú"><span></span><span></span><span></span></summary>
+      <div class="menu-panel">
+        {menu.map((s) => <a href={`#${s.id}`}>{s.etiqueta}</a>)}
+      </div>
+    </details>
+  </nav>
+</header>
